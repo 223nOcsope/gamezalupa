@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <title>Рунопад — кооперативная 3D RPG</title>
+    <meta name="theme-color" content="#081423" />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="preload" href="/vale.webp" as="image" />
+    <link rel="preload" href="/runes.webp" as="image" />
+  </head>
+  <body>
+    <div id="sky"></div>
+    <canvas id="view"></canvas>
+    <header>
+      <div class="brand"><img alt="" src="/mark.svg" /><span>Рунопад</span></div>
+      <nav></nav>
+    </header>
+    <main id="menu">
+      <div id="showcase">
+        <div id="drag"></div>
+        <div id="pick"></div>
+      </div>
+      <aside id="panel" class="frame"></aside>
+    </main>
+    <div id="labels"></div>
+    <section id="hud"></section>
+    <div id="overlay"></div>
+    <dialog></dialog>
+    <div role="status" id="toast"></div>
+    <script type="module" src="/client/main.ts"></script>
+  </body>
+</html>

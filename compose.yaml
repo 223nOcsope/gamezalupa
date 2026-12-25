@@ -1,0 +1,25 @@
+services:
+  game:
+    build: .
+    restart: unless-stopped
+    environment:
+      PUBLIC_ORIGIN: "https://${DOMAIN:?Set DOMAIN in .env}"
+      MAX_ROOMS: "${MAX_ROOMS:-40}"
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - game
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: "${DOMAIN}"
+      NO_PROXY: "game,localhost,127.0.0.1"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+volumes:
+  caddy_data:
+  caddy_config:
