@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: runefall
+    runtime: node
+    plan: free
+    buildCommand: node --check runefall-server.cjs
+    startCommand: node runefall-server.cjs
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
